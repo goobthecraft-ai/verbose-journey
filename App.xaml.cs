@@ -1,3 +1,7 @@
 using System.Windows;
+
 namespace GalactorianStylus;
-public partial class App : Application { }
+
+public partial class App : Application
+{
+}

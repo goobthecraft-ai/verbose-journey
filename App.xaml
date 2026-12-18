@@ -1,3 +1,31 @@
-<Application x:Class="GalactorianStylus.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
-  <Application.Resources/>
+<Application x:Class="GalactorianStylus.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="WindowBg" Color="#17181D"/>
+        <SolidColorBrush x:Key="PanelBg" Color="#202229"/>
+        <SolidColorBrush x:Key="PanelAlt" Color="#292C35"/>
+        <SolidColorBrush x:Key="Accent" Color="#8B7CFF"/>
+        <SolidColorBrush x:Key="TextMain" Color="#F2F2F6"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#A6A8B3"/>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="Background" Value="{StaticResource PanelAlt}"/>
+            <Setter Property="BorderBrush" Value="#3B3E49"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="11,7"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#17181D"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="MinHeight" Value="29"/>
+        </Style>
+    </Application.Resources>
 </Application>
