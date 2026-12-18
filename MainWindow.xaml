@@ -1,0 +1,82 @@
+<Window x:Class="GalactorianStylus.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Galactorian Stylus" Height="850" Width="1400"
+        MinHeight="620" MinWidth="980" Background="#15151D"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#30303D"/><Setter Property="Foreground" Value="#F3F3F7"/>
+      <Setter Property="BorderBrush" Value="#484858"/><Setter Property="Padding" Value="11,7"/>
+      <Setter Property="Margin" Value="3"/><Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#E6E6EF"/></Style>
+  </Window.Resources>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="#20202B" Padding="9">
+      <WrapPanel VerticalAlignment="Center">
+        <TextBlock Text="GALACTORIAN" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" Margin="5,0,18,0" />
+        <Button Content="New" Click="New_Click"/><Button Content="Open" Click="Open_Click"/>
+        <Button Content="Save" Click="Save_Click"/><Button Content="Save As" Click="SaveAs_Click"/>
+        <Button Content="Import image" Click="ImportImage_Click"/><Button Content="Export PNG" Click="Export_Click"/>
+        <Separator Margin="8,2"/>
+        <Button Content="Brush" Click="Brush_Click"/><Button Content="Eraser" Click="Eraser_Click"/>
+        <Button Content="Undo" Click="Undo_Click"/><Button Content="Redo" Click="Redo_Click"/>
+        <Button Content="Clear layer" Click="Clear_Click"/>
+      </WrapPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="#20202B" Padding="8">
+      <TextBlock x:Name="StatusText" Text="Ready · Save your work as a .gstylus project" Foreground="#A9A9B8"/>
+    </Border>
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/><ColumnDefinition Width="230"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="#20202B" Margin="8" Padding="10" CornerRadius="8">
+        <StackPanel>
+          <TextBlock Text="DOCUMENT" FontWeight="Bold" Foreground="#AFAFC2" Margin="2,2,2,12"/>
+          <TextBlock Text="Canvas background" Margin="2,3"/>
+          <ComboBox x:Name="BackgroundPicker" SelectedIndex="0" SelectionChanged="BackgroundPicker_SelectionChanged">
+            <ComboBoxItem Content="White" Tag="#FFFFFFFF"/><ComboBoxItem Content="Transparent" Tag="#00000000"/>
+            <ComboBoxItem Content="Light grey" Tag="#FFE7E7EB"/><ComboBoxItem Content="Dark" Tag="#FF24242C"/>
+          </ComboBox>
+          <TextBlock Text="Canvas size" Margin="2,12,2,3"/>
+          <TextBlock Text="1200 × 800 px" Foreground="#A9A9B8"/>
+          <Separator Margin="2,14"/>
+          <TextBlock Text="BRUSH" FontWeight="Bold" Foreground="#AFAFC2" Margin="2,2,2,10"/>
+          <TextBlock Text="Size" Margin="2,2"/>
+          <Slider x:Name="SizeSlider" Minimum="1" Maximum="100" Value="8" ValueChanged="SizeSlider_ValueChanged"/>
+          <TextBlock x:Name="SizeLabel" Text="8 px" Foreground="#A9A9B8"/>
+          <TextBlock Text="Colour" Margin="2,12,2,3"/>
+          <ComboBox x:Name="ColorPicker" SelectedIndex="0" SelectionChanged="ColorPicker_SelectionChanged">
+            <ComboBoxItem Content="Black" Tag="#FF111111"/><ComboBoxItem Content="White" Tag="#FFFFFFFF"/>
+            <ComboBoxItem Content="Purple" Tag="#FF8B5CF6"/><ComboBoxItem Content="Red" Tag="#FFEF4444"/>
+            <ComboBoxItem Content="Blue" Tag="#FF3B82F6"/><ComboBoxItem Content="Green" Tag="#FF22C55E"/>
+            <ComboBoxItem Content="Yellow" Tag="#FFFACC15"/><ComboBoxItem Content="Orange" Tag="#FFF97316"/>
+          </ComboBox>
+          <CheckBox x:Name="HighlighterCheck" Content="Highlighter" Margin="2,14" Foreground="#E6E6EF" Checked="BrushOptions_Changed" Unchecked="BrushOptions_Changed"/>
+        </StackPanel>
+      </Border>
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#17171F">
+        <Grid Margin="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Border Background="#09090D" Padding="5" CornerRadius="3" Effect="{x:Null}">
+            <Grid x:Name="Artboard" Width="1200" Height="800" ClipToBounds="True" Background="White">
+              <Image x:Name="BackgroundImage" Stretch="Fill" IsHitTestVisible="False"/>
+              <Grid x:Name="LayerHost" ClipToBounds="True"/>
+            </Grid>
+          </Border>
+        </Grid>
+      </ScrollViewer>
+      <Border Grid.Column="2" Background="#20202B" Margin="8" Padding="10" CornerRadius="8">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="LAYERS" FontWeight="Bold" Foreground="#AFAFC2" Margin="2,2,2,8"/>
+            <WrapPanel><Button Content="+ Add" Click="AddLayer_Click"/><Button Content="− Delete" Click="DeleteLayer_Click"/></WrapPanel>
+            <WrapPanel><Button Content="↑ Up" Click="MoveLayerUp_Click"/><Button Content="↓ Down" Click="MoveLayerDown_Click"/></WrapPanel>
+            <TextBlock Text="Opacity" Margin="2,10,2,2"/>
+            <Slider x:Name="OpacitySlider" Minimum="0" Maximum="1" Value="1" ValueChanged="OpacitySlider_ValueChanged"/>
+          </StackPanel>
+          <ListBox x:Name="LayerList" Margin="0,12,0,0" SelectionChanged="LayerList_SelectionChanged" Background="#292936" Foreground="White" BorderBrush="#484858"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>
